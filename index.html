@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      id="viewportMeta"
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>僵尸逃生游戏</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hud-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Zombie Escape Deluxe</p>
+          <h1>僵尸逃生游戏 Billy team Design</h1>
+          <p class="intro">
+            这次你不只是逃跑。你要在废弃校园、实验楼和屋顶之间穿行，搜集能源核心，
+            拿起发射器，活着冲出最后的撤离门。
+          </p>
+          <p class="device-hint" id="deviceHint">
+            检测设备中...
+          </p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span>生命</span>
+            <strong id="healthText">14 / 14</strong>
+          </div>
+          <div class="stat">
+            <span>弹药</span>
+            <strong id="ammoText">12 / 36</strong>
+          </div>
+          <div class="stat">
+            <span>关卡</span>
+            <strong id="levelText">1 / 5</strong>
+          </div>
+          <div class="stat">
+            <span>僵尸</span>
+            <strong id="zombieText">0</strong>
+          </div>
+          <div class="stat">
+            <span>分数</span>
+            <strong id="scoreText">0</strong>
+          </div>
+          <div class="stat">
+            <span>武器</span>
+            <strong id="weaponText">Lv.1 脉冲器</strong>
+          </div>
+          <div class="stat">
+            <span>时间</span>
+            <strong id="timeText">0.0 秒</strong>
+          </div>
+          <div class="stat stat-wide">
+            <span>当前任务</span>
+            <strong id="missionText">找到 2 个能源核心，打开撤离门。</strong>
+          </div>
+          <div class="stat">
+            <span>状态</span>
+            <strong id="statusText">待命</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-area" id="gameArea">
+        <canvas id="gameCanvas" width="960" height="600" aria-label="僵尸逃生游戏画布"></canvas>
+
+        <div class="overlay" id="overlay">
+          <div class="panel">
+            <p class="panel-badge" id="panelBadge">准备出发</p>
+            <h2 id="panelTitle">撤离行动开始</h2>
+            <p id="panelText">
+              用鼠标瞄准，点击或按空格发射。收集能源核心、弹药箱和医疗包，闯过 5 个区域。
+            </p>
+            <div class="panel-actions">
+              <button id="startButton" type="button">开始游戏</button>
+              <button id="continueLevelButton" class="button-secondary hidden" type="button">从本关开始</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="touch-controls" id="touchControls" aria-label="平板触控操作区">
+          <div class="touch-cluster touch-cluster-move">
+            <div class="touch-label">移动</div>
+            <div class="joystick-base" id="joystickBase">
+              <div class="joystick-knob" id="joystickKnob"></div>
+            </div>
+          </div>
+          <div class="touch-cluster touch-cluster-utility">
+            <button id="pauseButton" class="touch-button touch-button-ghost" type="button">暂停</button>
+            <button id="reloadButton" class="touch-button touch-button-ghost" type="button">换弹</button>
+          </div>
+          <div class="touch-cluster touch-cluster-fire">
+            <button id="shootButton" class="touch-button touch-button-primary touch-button-fire" type="button">射击</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tips" id="tipsSection">
+        <div class="tip">
+          <h3>移动与射击</h3>
+          <p>电脑用 WASD + 鼠标作战；iPad 会切换成虚拟摇杆和触控按键。</p>
+        </div>
+        <div class="tip">
+          <h3>补给与目标</h3>
+          <p>黄色是弹药箱，绿色是医疗包，蓝色能源核心能解锁撤离门，最后还要打倒每关精英怪。</p>
+        </div>
+        <div class="tip">
+          <h3>生存技巧</h3>
+          <p>按 P 暂停，R 立刻换弹。每过一关武器会升级，后期火力会更猛。</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
